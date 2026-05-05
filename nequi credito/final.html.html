@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firma de Contrato</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 20px; }
+        .header { border-bottom: 1px solid #ddd; padding-bottom: 10px; margin-bottom: 30px; }
+        .otp-box { display: flex; justify-content: center; gap: 10px; margin: 30px 0; }
+        .digit { width: 35px; height: 45px; border: none; border-bottom: 2px solid #331d4d; font-size: 1.5rem; text-align: center; color: #da0081; font-weight: bold; }
+        .keyboard { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; max-width: 250px; margin: auto; }
+        .key { padding: 20px; font-size: 1.5rem; cursor: pointer; background: #f9f9f9; border-radius: 8px; }
+        .success { display: none; color: #4caf50; }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="header"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Nequi_Logo.png/600px-Nequi_Logo.png" height="30"></div>
+        <h3>Firma con tu clave dinámica</h3>
+        <p>Recibirás un código en tu App Nequi.</p>
+        <div class="otp-box">
+            <input class="digit" id="d1" readonly><input class="digit" id="d2" readonly><input class="digit" id="d3" readonly>
+            <input class="digit" id="d4" readonly><input class="digit" id="d5" readonly><input class="digit" id="d6" readonly>
+        </div>
+        <div class="keyboard" id="kb">
+            <div class="key" onclick="add(1)">1</div><div class="key" onclick="add(2)">2</div><div class="key" onclick="add(3)">3</div>
+            <div class="key" onclick="add(4)">4</div><div class="key" onclick="add(5)">5</div><div class="key" onclick="add(6)">6</div>
+            <div class="key" onclick="add(7)">7</div><div class="key" onclick="add(8)">8</div><div class="key" onclick="add(9)">9</div>
+            <div></div><div class="key" onclick="add(0)">0</div><div class="key" onclick="clr()">C</div>
+        </div>
+    </div>
+    <div id="msg" class="success">
+        <h2>¡Solicitud Exitosa!</h2>
+        <p>Tu dinero será desembolsado en las próximas 24 horas.</p>
+    </div>
+    <script>
+        let code = "";
+        function add(n) {
+            if (code.length < 6) {
+                code += n;
+                document.getElementById('d' + code.length).value = n;
+                if (code.length === 6) {
+                    document.getElementById('app').style.display = 'none';
+                    document.getElementById('msg').style.display = 'block';
+                }
+            }
+        }
+        function clr() { code = ""; for(let i=1; i<=6; i++) document.getElementById('d'+i).value = ""; }
+    </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simula tu Crédito</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f4; margin: 0; padding: 20px; color: #331d4d; }
+        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); max-width: 400px; margin: auto; }
+        h2 { color: #da0081; font-size: 1.4rem; }
+        input[type="range"] { width: 100%; accent-color: #da0081; margin: 20px 0; }
+        .amount { font-size: 2rem; font-weight: bold; text-align: center; display: block; margin-bottom: 20px; }
+        button { width: 100%; background: #da0081; color: white; border: none; padding: 15px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 1rem; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Nequi_Logo.png/600px-Nequi_Logo.png" height="25">
+        <h2>¿Cuánto dinero necesitas?</h2>
+        <span class="amount" id="val">$ 500,000</span>
+        <input type="range" min="100000" max="5000000" step="50000" value="500000" oninput="update(this.value)">
+        <p>Plazo: <b>12 meses</b></p>
+        <button onclick="window.location.href='final.html'">Continuar solicitud</button>
+    </div>
+    <script>
+        function update(v) { document.getElementById('val').innerText = "$ " + Number(v).toLocaleString(); }
+    </script>
+</body>
+</html>
